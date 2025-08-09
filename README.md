@@ -1,71 +1,212 @@
-FactionsUUID
-====================
+# 🥬 מערכת הזמנות ירקות עם בינה מלאכותית
 
-[![Discord](https://imgur.com/MFRRBn4.png)](https://discord.gg/FfAz3eE)
+מערכת חכמה לחישוב הזמנות ירקות יומיות באמצעות בינה מלאכותית וניתוח נתונים.
 
-<rant>
-I'd appreciate it if you could pay for the (http://www.spigotmc.org/resources/factionsuuid.1035/) if your server makes money. If you only run your server for your kids or some friends and don't make any money, then I don't want to stop you from doing so by forcing you to buy a $15 plugin. If that's the case, then just send me a message and we can work something out.
+## ✨ תכונות עיקריות
 
-The repo is open because of that and because I still hope to see people contributing upstream :)
-</rant>
+- 📊 **ניתוח דוחות הזמנות ומכירות** - טעינה ועיבוד נתונים מ-CSV ו-Excel
+- 🤖 **חישוב הזמנות באמצעות AI** - שימוש באלגוריתמי למידת מכונה מתקדמים
+- 📈 **תחזיות מכירות מתקדמות** - תחזית ביקוש לימים הבאים
+- 📅 **תמיכה בתכנון יומי, שבועי וחודשי** - ניתוח מגמות לאורך זמן
+- 🎯 **התאמה אישית לפי סוגי ירקות** - מודלים נפרדים לכל ירק
+- 📱 **ממשק משתמש ידידותי** - ממשק Streamlit בעברית
+- 💾 **שמירה וטעינה של מודלים** - שמירת מודלים מאומנים לשימוש חוזר
 
-This plugin will allow the players on the server to create factions/guilds. The factions can claim territory that will be protected from non-members. Factions can forge alliances and declare themselves enemies with others. Land may be taken from other factions through war.
+## 🚀 התקנה מהירה
 
-The goals of this plugin:
+### 1. התקנת Python
+וודא שיש לך Python 3.8 או גרסה חדשה יותר מותקן.
 
- * The players should be able to take care of anti-griefing themselves.
- * Inspire politics and intrigues on your server.
- * Guilding and team spirit! :)
- * Auto convert old 1.6.9.x versions to save with UUIDs.
+### 2. התקנת תלויות
+```bash
+pip3 install --break-system-packages pandas numpy scikit-learn matplotlib seaborn streamlit plotly openpyxl xlrd
+```
 
-Versioning
-----------
-All versions prefixed with `1.6.9.5` as that is the legacy version.
-Followed by -U noting that it's the FactionsUUID fork.
+### 3. הרצת המערכת
+```bash
+# הרצה מהירה לבדיקה
+python3 run_demo.py
 
-FactionsUUID versioning: `U<major>.<minor>.<patch>-<tag>`
+# הפעלת ממשק גרפי
+streamlit run app.py
+```
 
-* Major version: Incompatible API changes
-* Minor version: Add backwards compatible features
-* Patch: Fixing bugs 
-* SNAPSHOT: Version is in bug fixing stage
-* Release Candidate (RC): Potentially a release
+## 📁 מבנה הפרויקט
 
-Usage
----------
-<b>Read the full userguide here: [Factions Wiki](https://github.com/drtshock/Factions/wiki)</b>
+```
+vegetable-ordering-system/
+├── app.py                 # האפליקציה הראשית (Streamlit)
+├── ai_engine.py          # מנוע הבינה המלאכותית
+├── data_processor.py     # עיבוד נתונים
+├── config.py             # הגדרות מערכת
+├── run_demo.py           # סקריפט הרצה מהיר
+├── requirements.txt      # תלויות Python
+├── README.md            # קובץ זה
+├── models/              # מודלים מאומנים
+├── data/                # קבצי נתונים לדוגמה
+└── utils/               # כלים עזר
+    ├── __init__.py
+    └── helpers.py
+```
 
-The chat console command is:
+## 📊 פורמט קבצי נתונים
 
- * `/f`
+### דוח הזמנות (CSV/Excel)
+| עמודה | תיאור | דוגמה |
+|--------|--------|--------|
+| תאריך | תאריך ההזמנה | 2024-01-01 |
+| שם_ירק | שם הירק | עגבניה |
+| כמות_מוזמנת | כמות שהוזמנה | 150 |
+| מחיר_יחידה | מחיר ליחידה | 3.50 |
 
-This command has subcommands like:
+### דוח מכירות (CSV/Excel)
+| עמודה | תיאור | דוגמה |
+|--------|--------|--------|
+| תאריך | תאריך המכירה | 2024-01-01 |
+| שם_ירק | שם הירק | עגבניה |
+| כמות_נמכרה | כמות שנמכרה | 135 |
+| מחיר_מכירה | מחיר מכירה | 5.20 |
 
-* `/f create MyFactionName`
-* `/f invite MyFriendsName`
-* `/f claim`
-* `/f map`
-* ... etc
+## 🤖 אלגוריתמים
 
-You may also read the documentation ingame as the plugin ships with an ingame help manual. Read the help pages like this:
+### תחזית ביקוש
+- **Random Forest** - אלגוריתם למידת מכונה מתקדם
+- **Time Series Analysis** - ניתוח מגמות לאורך זמן
+- **Seasonality Detection** - זיהוי דפוסים עונתיים
 
-* `/f help 1`
-* `/f help 2`
-* `/f help 3`
+### אופטימיזציה
+- **Safety Stock Calculation** - חישוב מלאי ביטחון
+- **Service Level Optimization** - אופטימיזציה לפי רמת שירות
+- **Cost-Benefit Analysis** - ניתוח עלות-תועלת
 
-Note that you may optionally skip the slash and just write
+### ניתוח נתונים
+- **Anomaly Detection** - זיהוי חריגים
+- **Trend Analysis** - ניתוח מגמות
+- **Performance Metrics** - מדדי ביצוע
 
-* `f`
+## 🎯 שימוש במערכת
 
-Installing
-----------
-1. Download the latest release [on Spigot](https://www.spigotmc.org/resources/factionsuuid.1035/)<br>
-1. Put Factions.jar in the plugins folder.
+### 1. טעינת נתונים
+- העלה קבצי CSV או Excel עם נתוני הזמנות ומכירות
+- המערכת תבדוק ותנקה את הנתונים אוטומטית
 
-A default config file will be created on the first run.
+### 2. אימון מודל
+- בחר בין אימון מודל כללי או מודל ספציפי לירק
+- צפה במדדי הביצוע של המודל
 
-License
-----------
-This project has a LGPL license just like the Bukkit project.<br>
-This project uses [GSON](http://code.google.com/p/google-gson/) which has a [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0 ).
+### 3. יצירת תחזיות
+- בחר ירק לתחזית
+- הגדר מספר ימים לתחזית
+- קבל המלצות הזמנה מפורטות
+
+### 4. ניתוח נתונים
+- צפה בסטטיסטיקות כלליות
+- ניתוח לפי ירק ספציפי
+- גרפים ומגמות
+
+## 📈 דוגמה לשימוש
+
+```python
+from ai_engine import VegetableOrderingAI
+from data_processor import DataProcessor
+
+# אתחול מערכות
+ai_engine = VegetableOrderingAI()
+data_processor = DataProcessor()
+
+# טעינת נתונים
+data_processor.load_orders_data('orders.csv')
+data_processor.load_sales_data('sales.csv')
+
+# אימון מודל
+result = ai_engine.train_model(
+    data_processor.orders_data, 
+    data_processor.sales_data, 
+    'עגבניה'
+)
+
+# תחזית ביקוש
+forecast = ai_engine.predict_demand(
+    data_processor.orders_data, 
+    data_processor.sales_data, 
+    days_ahead=7, 
+    vegetable_name='עגבניה'
+)
+
+# חישוב הזמנה אופטימלית
+optimal_order = ai_engine.calculate_optimal_order(
+    data_processor.orders_data, 
+    data_processor.sales_data, 
+    'עגבניה', 
+    days_ahead=7
+)
+
+print(f"הזמנה מומלצת: {optimal_order['הזמנה_מומלצת']:.0f} יחידות")
+```
+
+## 🔧 הגדרות מתקדמות
+
+המערכת כוללת קובץ `config.py` עם הגדרות מתקדמות:
+
+- **AI_CONFIG** - הגדרות מודל בינה מלאכותית
+- **FORECAST_CONFIG** - הגדרות תחזית
+- **INVENTORY_CONFIG** - הגדרות מלאי
+- **SEASONALITY_CONFIG** - הגדרות עונתיות
+- **WEEKDAY_CONFIG** - הגדרות ימי השבוע
+
+## 📊 דוגמאות תוצאות
+
+### תחזית ביקוש
+```
+🥬 תחזית עבור עגבניה:
+   📦 הזמנה מומלצת: 418 יחידות
+   📊 ביקוש ממוצע יומי: 58.0 יחידות
+   🛡️ מלאי ביטחון: 11.6 יחידות
+   📅 תחזית יומית:
+      2024-01-04: 50.4 יחידות
+      2024-01-05: 69.8 יחידות
+      2024-01-06: 58.8 יחידות
+```
+
+### ניתוח נתונים
+```
+📊 סה"כ הזמנות: 24,900
+💰 סה"כ מכירות: 22,471
+💵 רווח כולל: ₪58,391
+📈 דיוק מודל (R²): 0.464
+```
+
+## 🛠️ פתרון בעיות
+
+### שגיאת התקנה
+```bash
+# אם יש בעיה עם התקנה, נסה:
+pip3 install --break-system-packages --upgrade pip
+pip3 install --break-system-packages -r requirements.txt
+```
+
+### שגיאת הרצה
+```bash
+# וודא שכל התלויות מותקנות
+python3 -c "import pandas, streamlit, sklearn; print('OK')"
+```
+
+### בעיות עברית
+- וודא שהקבצים מוגדרים ב-UTF-8
+- השתמש ב-`encoding='utf-8-sig'` לקריאת קבצים
+
+## 📞 תמיכה
+
+לשאלות ותמיכה:
+- בדוק את הלוגים בקונסול
+- וודא שכל התלויות מותקנות
+- בדוק פורמט קבצי הנתונים
+
+## 📄 רישיון
+
+פרויקט זה זמין תחת רישיון MIT.
+
+---
+
+**🥬 פותח עם ❤️ ב-Python עבור ניהול הזמנות ירקות חכם**
 
